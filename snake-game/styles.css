@@ -1,0 +1,8 @@
+*{box-sizing:border-box}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:#0b0b0d;color:#e6e6e6;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}
+.game-wrap{text-align:center}
+header{display:flex;justify-content:space-between;align-items:center;width:420px;margin:0 auto 8px}
+canvas{background:#000;display:block;margin:0 auto;border:6px solid #222;image-rendering:pixelated}
+#score{font-weight:700}
+.controls{opacity:.85;margin-top:8px;font-size:14px;color:#cfcfcf}
+@media (max-width:480px){header{width:320px}canvas{width:320px;height:320px}}

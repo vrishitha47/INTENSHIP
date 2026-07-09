@@ -1,0 +1,22 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --muted:#9aa7c7;
+  --accent1:#ff6b6b;
+  --accent2:#ffd166;
+  --accent3:#6bf178;
+  --accent4:#6bd1ff;
+  --accent5:#c76bff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,system-ui,Arial;background:linear-gradient(180deg,var(--bg),#071025);color:#eaf2ff;min-height:100vh;display:flex;flex-direction:column}
+.app-header{padding:20px 24px;border-bottom:1px solid rgba(255,255,255,0.04);}
+.title{font-size:20px;font-weight:700}
+.subtitle{color:var(--muted);font-size:13px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;padding:20px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+.card h3{margin:0 0 8px 0;font-size:15px}
+canvas{width:100% !important;height:260px !important}
+.footer{padding:12px 24px;color:var(--muted);font-size:13px;border-top:1px solid rgba(255,255,255,0.02)}
+
+@media (max-width:520px){canvas{height:220px !important}}

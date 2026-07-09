@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive World Population Map</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="preconnect" href="https://api.worldbank.org" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+    <script defer src="./script.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">World census explorer</p>
+          <h1>Interactive Population Map</h1>
+        </div>
+        <div class="source-chip" id="sourceChip">Loading latest population data...</div>
+      </header>
+
+      <section class="controls" aria-label="Map controls">
+        <label class="search-field">
+          <span>Country</span>
+          <input id="countrySearch" type="search" placeholder="Search a country" autocomplete="off" />
+        </label>
+
+        <label class="select-field">
+          <span>Region</span>
+          <select id="regionFilter">
+            <option value="all">All regions</option>
+          </select>
+        </label>
+
+        <div class="button-group" aria-label="Map actions">
+          <button id="zoomIn" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+          <button id="zoomOut" type="button" title="Zoom out" aria-label="Zoom out">-</button>
+          <button id="resetMap" type="button" title="Reset map" aria-label="Reset map">Reset</button>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="map-panel" aria-label="Population choropleth world map">
+          <svg id="worldMap" role="img" aria-label="World map colored by population"></svg>
+          <div id="tooltip" class="tooltip" hidden></div>
+          <div class="legend" aria-label="Population color legend">
+            <span>Lower</span>
+            <div class="legend-ramp"></div>
+            <span>Higher</span>
+          </div>
+        </div>
+
+        <aside class="detail-panel" aria-label="Country census details">
+          <div class="country-summary" id="countrySummary">
+            <p class="eyebrow">Selected country</p>
+            <h2>Choose a country</h2>
+            <p>Hover, click, or search to inspect the latest available population value.</p>
+          </div>
+
+          <div class="metrics">
+            <article>
+              <span>Population</span>
+              <strong id="populationMetric">-</strong>
+            </article>
+            <article>
+              <span>Data year</span>
+              <strong id="yearMetric">-</strong>
+            </article>
+            <article>
+              <span>Last census</span>
+              <strong id="censusMetric">-</strong>
+            </article>
+            <article>
+              <span>Region</span>
+              <strong id="regionMetric">-</strong>
+            </article>
+          </div>
+
+          <div class="rank-panel">
+            <div class="rank-heading">
+              <p class="eyebrow">Largest populations</p>
+              <span id="rankContext">Global top 10</span>
+            </div>
+            <ol id="rankingList" class="ranking-list"></ol>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>

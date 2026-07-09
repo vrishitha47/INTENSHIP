@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sales Dashboard — Vibrant</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="title">Sales Dashboard</div>
+    <div class="subtitle">Random sample data • Responsive, vibrant visuals</div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h3>Monthly Sales (Line)</h3>
+      <canvas id="chartLine"></canvas>
+    </section>
+
+    <section class="card">
+      <h3>Sales by Region (Bar)</h3>
+      <canvas id="chartBar"></canvas>
+    </section>
+
+    <section class="card">
+      <h3>Product Category Share (Pie)</h3>
+      <canvas id="chartPie"></canvas>
+    </section>
+
+    <section class="card">
+      <h3>Rep Performance (Radar)</h3>
+      <canvas id="chartRadar"></canvas>
+    </section>
+
+    <section class="card">
+      <h3>Revenue vs Target (Doughnut)</h3>
+      <canvas id="chartDoughnut"></canvas>
+    </section>
+  </main>
+
+  <footer class="footer">Open <a href="index.html">this file</a> in a browser to view the dashboard.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

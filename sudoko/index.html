@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudoku Puzzle Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="topbar" aria-label="Game controls">
+      <div>
+        <p class="eyebrow">Sudoku</p>
+        <h1>Puzzle Generator</h1>
+      </div>
+
+      <div class="status-strip" aria-live="polite">
+        <div class="status-item">
+          <span>Time</span>
+          <strong id="timer">00:00</strong>
+        </div>
+        <div class="status-item">
+          <span>Filled</span>
+          <strong id="filledCount">0/81</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="board-panel">
+        <div id="board" class="sudoku-board" aria-label="Sudoku board"></div>
+      </div>
+
+      <aside class="control-panel" aria-label="Puzzle tools">
+        <div class="control-group">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+            <option value="expert">Expert</option>
+          </select>
+        </div>
+
+        <div class="command-grid">
+          <button id="newGameBtn" type="button">New</button>
+          <button id="resetBtn" type="button">Reset</button>
+          <button id="checkBtn" type="button">Check</button>
+          <button id="hintBtn" type="button">Hint</button>
+          <button id="solveBtn" type="button" class="danger">Solve</button>
+          <button id="noteBtn" type="button" aria-pressed="false">Notes</button>
+        </div>
+
+        <div class="numpad" aria-label="Number pad">
+          <button type="button" data-number="1">1</button>
+          <button type="button" data-number="2">2</button>
+          <button type="button" data-number="3">3</button>
+          <button type="button" data-number="4">4</button>
+          <button type="button" data-number="5">5</button>
+          <button type="button" data-number="6">6</button>
+          <button type="button" data-number="7">7</button>
+          <button type="button" data-number="8">8</button>
+          <button type="button" data-number="9">9</button>
+          <button type="button" data-number="0" class="wide">Erase</button>
+        </div>
+
+        <p id="message" class="message" role="status">Generating a fresh puzzle...</p>
+      </aside>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
